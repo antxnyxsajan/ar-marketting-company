@@ -15,26 +15,40 @@ document.addEventListener("DOMContentLoaded", () => {
   onScrollHeader();
   window.addEventListener("scroll", onScrollHeader, { passive: true });
 
-  // 2. Mobile Navigation Drawer
+  // 2. Mobile Navigation Drawer (with backdrop & scroll lock)
   const menuToggle = document.getElementById("menuToggle");
   const menuClose = document.getElementById("menuClose");
   const navMenu = document.getElementById("navMenu");
+  let navBackdrop = document.querySelector(".nav-backdrop");
+
+  if (!navBackdrop && navMenu) {
+    navBackdrop = document.createElement("div");
+    navBackdrop.className = "nav-backdrop";
+    document.body.appendChild(navBackdrop);
+  }
+
+  const openNav = () => {
+    navMenu.classList.add("open");
+    navBackdrop?.classList.add("open");
+    menuToggle?.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  };
 
   const closeNav = () => {
-    navMenu.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+    navMenu?.classList.remove("open");
+    navBackdrop?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
   };
 
   if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", () => {
-      navMenu.classList.add("open");
-      menuToggle.setAttribute("aria-expanded", "true");
-    });
+    menuToggle.addEventListener("click", openNav);
   }
   if (menuClose) {
     menuClose.addEventListener("click", closeNav);
   }
-  navMenu.querySelectorAll("a").forEach((link) => {
+  navBackdrop?.addEventListener("click", closeNav);
+  navMenu?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeNav);
   });
 
@@ -45,10 +59,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (circleStage && circleClip) {
     let ticking = false;
     const updateCircleClip = () => {
+      if (window.innerWidth <= 767) {
+        circleClip.style.clipPath = "none";
+        ticking = false;
+        return;
+      }
       const rect = circleStage.getBoundingClientRect();
       const stageHeight = circleStage.offsetHeight - window.innerHeight;
       if (stageHeight <= 0) {
         circleClip.style.clipPath = "circle(100% at 50% 50%)";
+        ticking = false;
         return;
       }
       const progress = Math.min(1, Math.max(0, -rect.top / stageHeight));
