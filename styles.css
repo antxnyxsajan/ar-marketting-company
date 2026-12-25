@@ -804,7 +804,7 @@ select.form-control {
 
 .sticky-circle-stage {
   position: relative;
-  height: 170vh;
+  height: 115vh;
 }
 
 .fixedsectionimg {
@@ -883,7 +883,7 @@ select.form-control {
    ========================================================================== */
 .hm-accurate-row {
   background-color: var(--bg-cream);
-  padding: 140px 0 120px;
+  padding: 64px 0 100px;
 }
 
 .hm-accurate-grid {
@@ -1411,7 +1411,8 @@ select.form-control {
   position: relative;
   overflow: hidden;
   padding: 120px 0;
-  margin-bottom: 140px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--brand-blue-mid);
 }
 
 .inquire-vector {
@@ -1875,11 +1876,11 @@ select.form-control {
     grid-template-columns: 1fr;
   }
 
-  /* Dimmed backdrop when mobile drawer is open */
+  /* Transparent click-outside backdrop when mobile drawer is open (no screen darkening) */
   .nav-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: transparent;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -2137,6 +2138,7 @@ select.form-control {
   .logoslider-slide {
     min-height: 120px;
     padding: 18px 12px;
+    text-align: center;
   }
 
   .logoslider-slide .client-wordmark {
@@ -2240,7 +2242,7 @@ select.form-control {
   /* Navy inquiry banner */
   .hm-inquire-row {
     padding: 72px 0;
-    margin-bottom: 72px;
+    margin-bottom: 0;
   }
 
   .inquire-vector {
