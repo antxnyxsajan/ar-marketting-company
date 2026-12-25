@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AR Marketting Company — Interactive Behaviors
+   AR Marketing Company — Interactive Behaviors
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       feedback.className = "form-feedback success";
-      feedback.textContent = `Thank you, ${name}! Our AR Marketting Company strategy team will reach out to ${email} shortly.`;
+      feedback.textContent = `Thank you, ${name}! Our AR Marketing Company team will reach out to ${email} shortly.`;
       form.reset();
       if (onSuccess) setTimeout(onSuccess, 1800);
     });
